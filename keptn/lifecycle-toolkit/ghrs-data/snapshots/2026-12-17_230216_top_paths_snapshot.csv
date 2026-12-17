@@ -1,0 +1,11 @@
+url_path,views_total,views_unique
+/keptn/lifecycle-toolkit,42,35
+/keptn/lifecycle-toolkit/releases,6,6
+/keptn/lifecycle-toolkit/pulls,5,4
+/keptn/lifecycle-toolkit/issues,4,4
+/keptn/lifecycle-toolkit/blob/main/CONTRIBUTING.md,3,3
+/keptn/lifecycle-toolkit/blob/main/README.md,3,3
+/keptn/lifecycle-toolkit/blob/fd6343269d7a/metrics-operator/cmd/metrics/adapter/provider/provider.go,2,2
+/keptn/lifecycle-toolkit/blob/main/.chainsaw-local.yaml,2,2
+/keptn/lifecycle-toolkit/commit/36742c9f4741062b0417dc6d691c0ccf14cce21f,2,2
+/keptn/lifecycle-toolkit/compare/567cd0ca5ebce21068665403ff67f879d52326f1..c8407b2c6797fc1dec7d0ef2862e16239eb072a5,2,2

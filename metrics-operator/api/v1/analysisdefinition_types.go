@@ -50,6 +50,7 @@ type Objective struct {
 	// +optional
 	Target Target `json:"target,omitempty" yaml:"target,omitempty"`
 	// Weight can be used to emphasize the importance of one Objective over the others
+	// +kubebuilder:validation:Minimum:=0
 	// +kubebuilder:default:=1
 	// +optional
 	Weight int `json:"weight,omitempty" yaml:"weight,omitempty"`

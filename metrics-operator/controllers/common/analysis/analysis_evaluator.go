@@ -22,6 +22,7 @@ func (ae *AnalysisEvaluator) Evaluate(values map[string]metricsapi.ProviderResul
 
 	keyObjectiveFailed := false
 	for index, objective := range ad.Spec.Objectives {
+		if objective.Weight < 0 { objective.Weight = 0 }
 		// evaluate a single objective and store it's result
 		objectiveResult := ae.ObjectiveEvaluator.Evaluate(values, &objective)
 		result.ObjectiveResults[index] = objectiveResult

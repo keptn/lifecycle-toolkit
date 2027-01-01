@@ -95,10 +95,10 @@ func initEmptyAnnotations(meta *metav1.ObjectMeta, size int) {
 }
 
 func getImageVersion(image string) (string, error) {
-	splitImage := strings.Split(image, ":")
-	lenImg := len(splitImage) - 1
-	if lenImg >= 1 && splitImage[lenImg] != "" && splitImage[lenImg] != "latest" {
-		return splitImage[lenImg], nil
+	image, _, _ = strings.Cut(image, "@"); lastSlash := strings.LastIndex(image, "/"); lastColon := strings.LastIndex(image, ":")
+	if lastColon <= lastSlash { return "", fmt.Errorf("Invalid image version") }
+	if version := image[lastColon+1:]; version != "" && version != "latest" {
+		return version, nil
 	}
 	return "", fmt.Errorf("Invalid image version")
 }

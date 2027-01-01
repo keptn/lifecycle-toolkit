@@ -103,18 +103,16 @@ func getDQLSecret(ctx context.Context, provider metricsapi.KeptnMetricsProvider,
 func urlEncodeQuery(query string) string {
 	params := strings.Split(query, "&")
 
-	result := ""
+	encoded := make([]string, 0, len(params))
 
-	for i, param := range params {
-		keyAndValue := strings.Split(param, "=")
-		if len(keyAndValue) == 2 {
-			encodedKeyAndValue := keyAndValue[0] + "=" + url.QueryEscape(keyAndValue[1])
-			if i > 0 {
-				result += "&"
-			}
-			result += encodedKeyAndValue
+	for _, param := range params {
+		key, value, found := strings.Cut(param, "=")
+		if !found {
+			encoded = append(encoded, param)
+			} else {
+				encoded = append(encoded, key+"="+url.QueryEscape(value))
+			}		 
 		}
-	}
 
-	return result
+	return strings.Join(encoded, "&")
 }

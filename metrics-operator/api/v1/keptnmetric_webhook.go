@@ -89,8 +89,8 @@ func (s *KeptnMetric) validateRangeInterval() *field.Error {
 	if s.Spec.Range == nil {
 		return nil
 	}
-	_, err := time.ParseDuration(s.Spec.Range.Interval)
-	if err != nil {
+	interval, err := time.ParseDuration(s.Spec.Range.Interval)
+		if err != nil || interval <= 0 {
 		return field.Invalid(
 			field.NewPath("spec").Child("range").Child("interval"),
 			s.Spec.Range.Interval,
